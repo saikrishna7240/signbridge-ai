@@ -1,11 +1,11 @@
 # SignBridge AI – Production Deployment Guide
 
-## Target Production Topology
-- **React Frontend**: Vercel (`frontend/`)
-- **Node.js + Express Backend**: Render Web Service (`backend/`)
-- **Python FastAPI ML Microservice**: Render Web Service with Persistent Disk (`ml-service/`)
-- **PostgreSQL Database**: Managed PostgreSQL (Neon / Render PostgreSQL)
-- **Source Control**: GitHub repository (with `.env` excluded by `.gitignore`)
+## Deployed Production Services
+- **React Frontend (Vercel)**: `https://signbridge-ai-dun.vercel.app`
+- **Node.js + Express Backend (Render)**: `https://signbridge-backend-ycet.onrender.com`
+- **Python FastAPI ML Microservice (Render Docker)**: `https://signbridge-ml-docker.onrender.com`
+- **PostgreSQL Database**: Neon Managed PostgreSQL
+- **Source Control**: `https://github.com/saikrishna7240/signbridge-ai` (with `.env` excluded by `.gitignore`)
 
 ---
 
@@ -55,8 +55,8 @@ Create a Render Web Service (or apply `render.yaml` Blueprint) using **Docker** 
   - `DATABASE_URL=<managed-postgres-connection-string>`
   - `JWT_SECRET=<64-char-random-hex-secret>`
   - `JWT_EXPIRES_IN=7d`
-  - `CORS_ORIGINS=https://your-vercel-domain.vercel.app`
-  - `ML_SERVICE_URL=https://your-ml-service.onrender.com`
+  - `CORS_ORIGINS=https://signbridge-ai-dun.vercel.app`
+  - `ML_SERVICE_URL=https://signbridge-ml-docker.onrender.com`
   - `ML_SERVICE_API_KEY=<matching-shared-secret>`
   - `SEED_ADMIN_NAME=SignBridge Admin`
   - `SEED_ADMIN_EMAIL=<your-admin-email>`
@@ -71,13 +71,13 @@ If deploying to a fresh PostgreSQL instance, run `npm run seed` once from Render
 2. **Framework Preset**: `Vite` (`npm run build`, output directory `dist`).
 3. **SPA Routing**: `frontend/vercel.json` rewrites all paths (`/(.*)`) to `/index.html` so direct navigation or browser refresh on `/admin/training` or `/admin/login` works without 404 errors.
 4. **Environment Variable**:
-   - `VITE_API_URL=https://your-express-backend.onrender.com`
+   - `VITE_API_URL=https://signbridge-backend-ycet.onrender.com`
 5. Vercel serves over HTTPS automatically, enabling `navigator.mediaDevices.getUserMedia` webcam access in production browsers.
 
 ---
 
 ## 6. Post-Deployment Verification Checklist
-1. `GET https://your-express-backend.onrender.com/health` returns `200 OK` with `services.express: "ok"`, `services.database: "ok"`, `services.mlService: "ok"`, `modelLoaded: true`.
+1. `GET https://signbridge-backend-ycet.onrender.com/health` returns `200 OK` with `services.express: "ok"`, `services.database: "ok"`, `services.mlService: "ok"`, `modelLoaded: true`.
 2. Public `/` recognition page loads `/api/signs`, starts the webcam over HTTPS, predicts gestures, speaks via Web Speech API, and persists/clears history.
 3. `/admin/login` authenticates your `ADMIN` account, loads Dashboard Overview metrics, manages gestures, collects webcam samples, triggers background training, renders evaluation reports & confusion matrices, and activates/rolls back model versions.
 4. Restarting the ML service reloads the active model persisted in `/var/data/active_model.json`.

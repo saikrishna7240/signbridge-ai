@@ -6,18 +6,14 @@ databases:
 
 services:
   - type: web
-    name: signbridge-ml-service
+    name: signbridge-ml-docker
     runtime: docker
     rootDir: ml-service
-    plan: starter
+    plan: free
     healthCheckPath: /healthz
-    disk:
-      name: signbridge-ml-storage
-      mountPath: /var/data
-      sizeGB: 2
     envVars:
       - key: ML_DATA_DIR
-        value: /var/data
+        value: ./data
       - key: HAND_LANDMARKER_PATH
         value: ./models/hand_landmarker.task
       - key: ML_SERVICE_API_KEY
@@ -43,9 +39,9 @@ services:
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: CORS_ORIGINS
-        sync: false
+        value: https://signbridge-ai-dun.vercel.app
       - key: ML_SERVICE_URL
-        sync: false
+        value: https://signbridge-ml-docker.onrender.com
       - key: ML_SERVICE_API_KEY
         sync: false
       - key: SEED_ADMIN_NAME

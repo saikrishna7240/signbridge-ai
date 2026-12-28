@@ -2,7 +2,8 @@
 
 ## 1. Public & User Express Endpoints (`backend/`)
 
-Base URL (local): `http://localhost:5000`
+Base URL (local): `http://localhost:5000`  
+Base URL (production): `https://signbridge-backend-ycet.onrender.com`
 
 ### Health & Vocabulary
 | Method | Endpoint | Auth | Description |
