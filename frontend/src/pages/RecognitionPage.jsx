@@ -10,6 +10,7 @@ export default function RecognitionPage() {
   const timerRef = useRef(null);
   const cameraActiveRef = useRef(false);
   const busyRef = useRef(false);
+  const autoSpeakRef = useRef(false);
   const lastSpokenSignRef = useRef("");
 
   const [cameraOn, setCameraOn] = useState(false);
@@ -133,7 +134,7 @@ export default function RecognitionPage() {
       setPrediction(data);
       loadHistory();
 
-      if (autoSpeak && data.sign && data.sign !== lastSpokenSignRef.current) {
+      if (autoSpeakRef.current && data.sign && data.sign !== lastSpokenSignRef.current) {
         lastSpokenSignRef.current = data.sign;
         speakSign(data.sign);
       }
@@ -152,6 +153,7 @@ export default function RecognitionPage() {
   function speakSign(signText = prediction?.sign) {
     if (!signText || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
     const utterance = new SpeechSynthesisUtterance(
       signText.replaceAll("_", " ").toLowerCase()
     );
@@ -160,6 +162,20 @@ export default function RecognitionPage() {
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => setSpeaking(false);
     window.speechSynthesis.speak(utterance);
+  }
+
+  function handleAutoSpeakChange(checked) {
+    setAutoSpeak(checked);
+    autoSpeakRef.current = checked;
+    lastSpokenSignRef.current = "";
+
+    if (checked && "speechSynthesis" in window) {
+      window.speechSynthesis.resume();
+      if (prediction?.sign) {
+        lastSpokenSignRef.current = prediction.sign;
+        speakSign(prediction.sign);
+      }
+    }
   }
 
   async function handleClearHistory() {
@@ -286,7 +302,7 @@ export default function RecognitionPage() {
               <input
                 type="checkbox"
                 checked={autoSpeak}
-                onChange={(e) => setAutoSpeak(e.target.checked)}
+                onChange={(e) => handleAutoSpeakChange(e.target.checked)}
               />
               Auto-speak when recognized sign changes
             </label>
