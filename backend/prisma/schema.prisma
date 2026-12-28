@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SampleSource {
+  SEED_CSV
+  ADMIN_WEBCAM
+}
+
+enum TrainingStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id                 String               @id @default(uuid())
+  name               String
+  email              String               @unique
+  passwordHash       String               @map("password_hash")
+  role               Role                 @default(USER)
+  isActive           Boolean              @default(true) @map("is_active")
+  createdAt          DateTime             @default(now()) @map("created_at")
+  updatedAt          DateTime             @updatedAt @map("updated_at")
+  recognitionHistory RecognitionHistory[]
+  collectedSamples   DatasetSample[]
+  trainingJobs       TrainingJob[]
+  activatedModels    ModelVersion[]       @relation("ActivatedBy")
+
+  @@map("users")
+}
+
+model Gesture {
+  id                 String               @id @default(uuid())
+  label              String               @unique
+  displayName        String               @map("display_name")
+  description        String?
+  isEnabled          Boolean              @default(true) @map("is_enabled")
+  isCore             Boolean              @default(false) @map("is_core")
+  createdAt          DateTime             @default(now()) @map("created_at")
+  updatedAt          DateTime             @updatedAt @map("updated_at")
+  samples            DatasetSample[]
+  recognitionHistory RecognitionHistory[]
+
+  @@map("gestures")
+}
+
+model DatasetSample {
+  id            String       @id @default(uuid())
+  sampleKey     String       @unique @map("sample_key")
+  gestureId     String       @map("gesture_id")
+  gesture       Gesture      @relation(fields: [gestureId], references: [id], onDelete: Restrict)
+  source        SampleSource @default(ADMIN_WEBCAM)
+  featureCount  Int          @default(63) @map("feature_count")
+  scaleNorm     Float?       @map("scale_norm")
+  isValid       Boolean      @default(true) @map("is_valid")
+  notes         String?
+  collectedById String?      @map("collected_by_id")
+  collectedBy   User?        @relation(fields: [collectedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  @@index([gestureId, isValid])
+  @@map("dataset_samples")
+}
+
+model TrainingJob {
+  id                String         @id @default(uuid())
+  status            TrainingStatus @default(QUEUED)
+  triggeredById     String?        @map("triggered_by_id")
+  triggeredBy       User?          @relation(fields: [triggeredById], references: [id], onDelete: SetNull)
+  datasetVersion    String         @map("dataset_version")
+  totalSamples      Int            @map("total_samples")
+  gestureCount      Int            @map("gesture_count")
+  classDistribution Json           @map("class_distribution")
+  parameters        Json
+  logs              String?
+  errorMessage      String?        @map("error_message")
+  startedAt         DateTime       @default(now()) @map("started_at")
+  completedAt       DateTime?      @map("completed_at")
+  modelVersion      ModelVersion?
+
+  @@index([status])
+  @@map("training_jobs")
+}
+
+model ModelVersion {
+  id                   String       @id @default(uuid())
+  version              String       @unique
+  artifactPath         String       @map("artifact_path")
+  labelsPath           String       @map("labels_path")
+  labels               Json
+  datasetVersion       String       @map("dataset_version")
+  sampleCount          Int          @map("sample_count")
+  classCount           Int          @map("class_count")
+  accuracy             Float
+  precision            Float
+  recall               Float
+  f1Score              Float        @map("f1_score")
+  classificationReport Json         @map("classification_report")
+  confusionMatrix      Json         @map("confusion_matrix")
+  isActive             Boolean      @default(false) @map("is_active")
+  isBaseline           Boolean      @default(false) @map("is_baseline")
+  trainingJobId        String?      @unique @map("training_job_id")
+  trainingJob          TrainingJob? @relation(fields: [trainingJobId], references: [id], onDelete: SetNull)
+  activatedById        String?      @map("activated_by_id")
+  activatedBy          User?        @relation("ActivatedBy", fields: [activatedById], references: [id], onDelete: SetNull)
+  activatedAt          DateTime?    @map("activated_at")
+  createdAt            DateTime     @default(now()) @map("created_at")
+
+  @@index([isActive])
+  @@map("model_versions")
+}
+
+model RecognitionHistory {
+  id           String   @id @default(uuid())
+  userId       String?  @map("user_id")
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gestureId    String?  @map("gesture_id")
+  gesture      Gesture? @relation(fields: [gestureId], references: [id], onDelete: SetNull)
+  sign         String
+  confidence   Float
+  modelVersion String?  @map("model_version")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("recognition_history")
+}

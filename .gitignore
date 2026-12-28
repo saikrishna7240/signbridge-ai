@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+ml-service/data/datasets/snapshot_*.csv
+ml-service/data/active_model.json
+ml-service/legacy_backup/*.db
+backend/prisma/migrations/*.db
+ai/dataset/*.csv

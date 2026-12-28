@@ -1,0 +1,292 @@
+[
+  {
+    "sign": "help",
+    "confidence": 0.44,
+    "created_at": "2026-10-31 06:32:58"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.4,
+    "created_at": "2026-10-31 06:33:00"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.436,
+    "created_at": "2026-10-31 06:33:01"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.38,
+    "created_at": "2026-10-31 06:33:02"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.36,
+    "created_at": "2026-10-31 06:33:03"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.424,
+    "created_at": "2026-10-31 06:33:05"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.46,
+    "created_at": "2026-10-31 06:33:06"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.576,
+    "created_at": "2026-10-31 06:33:09"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.632,
+    "created_at": "2026-10-31 06:33:10"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.512,
+    "created_at": "2026-10-31 06:33:11"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.48,
+    "created_at": "2026-10-31 06:33:13"
+  },
+  {
+    "sign": "you",
+    "confidence": 0.836,
+    "created_at": "2026-10-31 06:33:14"
+  },
+  {
+    "sign": "good_night",
+    "confidence": 0.908,
+    "created_at": "2026-10-31 06:33:15"
+  },
+  {
+    "sign": "good_night",
+    "confidence": 0.636,
+    "created_at": "2026-10-31 06:33:17"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.556,
+    "created_at": "2026-10-31 06:33:18"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.524,
+    "created_at": "2026-10-31 06:33:19"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.588,
+    "created_at": "2026-10-31 06:33:20"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.856,
+    "created_at": "2026-10-31 06:33:23"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.208,
+    "created_at": "2026-10-31 06:33:26"
+  },
+  {
+    "sign": "good_night",
+    "confidence": 0.52,
+    "created_at": "2026-10-31 06:33:29"
+  },
+  {
+    "sign": "please",
+    "confidence": 0.296,
+    "created_at": "2026-10-31 06:33:30"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.52,
+    "created_at": "2026-10-31 06:33:31"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.312,
+    "created_at": "2026-10-31 06:33:33"
+  },
+  {
+    "sign": "please",
+    "confidence": 0.392,
+    "created_at": "2026-10-31 06:33:34"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.264,
+    "created_at": "2026-10-31 06:33:35"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.268,
+    "created_at": "2026-10-31 06:33:37"
+  },
+  {
+    "sign": "please",
+    "confidence": 0.344,
+    "created_at": "2026-10-31 06:33:38"
+  },
+  {
+    "sign": "please",
+    "confidence": 0.528,
+    "created_at": "2026-10-31 06:33:39"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.524,
+    "created_at": "2026-10-31 06:33:51"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.496,
+    "created_at": "2026-10-31 06:33:53"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.392,
+    "created_at": "2026-10-31 06:33:57"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.436,
+    "created_at": "2026-10-31 06:34:03"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.332,
+    "created_at": "2026-10-31 06:34:07"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.348,
+    "created_at": "2026-10-31 06:34:11"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.496,
+    "created_at": "2026-10-31 06:34:14"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.528,
+    "created_at": "2026-10-31 06:34:15"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.488,
+    "created_at": "2026-10-31 06:34:17"
+  },
+  {
+    "sign": "help",
+    "confidence": 0.54,
+    "created_at": "2026-10-31 06:34:18"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.48,
+    "created_at": "2026-10-31 06:36:22"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.472,
+    "created_at": "2026-10-31 06:36:23"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.396,
+    "created_at": "2026-10-31 06:36:24"
+  },
+  {
+    "sign": "bye",
+    "confidence": 0.476,
+    "created_at": "2026-10-31 06:36:26"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.292,
+    "created_at": "2026-10-31 06:36:27"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.388,
+    "created_at": "2026-10-31 06:36:28"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.4,
+    "created_at": "2026-10-31 06:36:30"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.392,
+    "created_at": "2026-10-31 06:36:31"
+  },
+  {
+    "sign": "hello",
+    "confidence": 0.34,
+    "created_at": "2026-10-31 06:36:32"
+  },
+  {
+    "sign": "good_night",
+    "confidence": 0.42,
+    "created_at": "2026-10-31 06:36:34"
+  },
+  {
+    "sign": "good_night",
+    "confidence": 0.484,
+    "created_at": "2026-10-31 06:36:35"
+  },
+  {
+    "sign": "I",
+    "confidence": 0.364,
+    "created_at": "2026-10-31 06:36:36"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.72,
+    "created_at": "2026-10-31 06:36:38"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.888,
+    "created_at": "2026-10-31 06:36:39"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.884,
+    "created_at": "2026-10-31 06:36:40"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.868,
+    "created_at": "2026-10-31 06:36:42"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.876,
+    "created_at": "2026-10-31 06:36:43"
+  },
+  {
+    "sign": "no",
+    "confidence": 0.864,
+    "created_at": "2026-10-31 06:36:44"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.848,
+    "created_at": "2026-10-31 06:36:47"
+  },
+  {
+    "sign": "yes",
+    "confidence": 0.848,
+    "created_at": "2026-10-31 06:36:48"
+  }
+]
