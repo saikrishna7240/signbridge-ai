@@ -7,19 +7,15 @@ databases:
 services:
   - type: web
     name: signbridge-ml-service
-    runtime: python
+    runtime: docker
     rootDir: ml-service
     plan: starter
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /healthz
     disk:
       name: signbridge-ml-storage
       mountPath: /var/data
       sizeGB: 2
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.9
       - key: ML_DATA_DIR
         value: /var/data
       - key: HAND_LANDMARKER_PATH

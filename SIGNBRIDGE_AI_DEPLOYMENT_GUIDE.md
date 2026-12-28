@@ -31,11 +31,9 @@
 ---
 
 ## 3. Deploy Python ML Microservice (Render)
-Create a Render Web Service (or apply `render.yaml` Blueprint):
+Create a Render Web Service (or apply `render.yaml` Blueprint) using **Docker** runtime (`ml-service/Dockerfile` installs `libgles2`, `libegl1`, `libgl1`, and `libglib2.0-0` required by MediaPipe on Linux):
 - **Root Directory**: `ml-service`
-- **Runtime**: Python (`3.11.9`)
-- **Build Command**: `pip install -r requirements.txt`
-- **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Runtime / Language**: `Docker`
 - **Health Check Path**: `/healthz`
 - **Persistent Disk**: Mount at `/var/data` (minimum 2 GB; requires Render Starter plan or higher) so trained `.joblib` models, `labels_*.json`, `active_model.json`, and `dataset_samples.jsonl` survive restarts and redeployments.
 - **Environment Variables**:

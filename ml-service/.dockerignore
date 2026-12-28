@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+tests/
+legacy_backup/
+.env
+.env.*
+data/datasets/snapshot_*.csv
+data/active_model.json

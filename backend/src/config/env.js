@@ -24,7 +24,7 @@ const config = {
   corsOrigins: parseOrigins(process.env.CORS_ORIGINS),
   mlServiceUrl: (process.env.ML_SERVICE_URL || "").replace(/\/+$/, ""),
   mlServiceApiKey: process.env.ML_SERVICE_API_KEY || "",
-  mlRequestTimeoutMs: parseNumber(process.env.ML_REQUEST_TIMEOUT_MS, 15000),
+  mlRequestTimeoutMs: parseNumber(process.env.ML_REQUEST_TIMEOUT_MS, 45000),
   mlTrainTimeoutMs: parseNumber(process.env.ML_TRAIN_TIMEOUT_MS, 120000),
 };
 
